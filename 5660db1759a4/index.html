@@ -2,8 +2,9 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' data:; connect-src 'self'">
 <meta name="theme-color" content="#3F7A36">
@@ -497,7 +498,7 @@ if (typeof module !== "undefined") module.exports = Modell;
   const DF = [["hoch", "Hochdurchforstung an Z-Bäumen"], ["frei", "Freie Auslese ohne Z-Bäume"], ["nieder", "Niederdurchforstung"], ["keine", "Noch nicht durchforsten"]];
   function blatt() {
     const h = HALTE[Z.halt], w = feldW();
-    $("#v-blatt").innerHTML = `<div class="karte"><h2>Aufgabenblatt zur Exkursion</h2><p class="klein">Erst ansehen und entscheiden, dann selbst schätzen, dann mit der Vorhersage vergleichen. Alles bleibt auf diesem Gerät.</p>${location.protocol === "file:" ? "" : `<p class="klein"><a href="Arbeitsblatt_Exkursion.pdf" target="_blank" rel="noopener">Arbeitsblatt zum Ausdrucken (PDF, 4 Seiten)</a></p>`}<div class="zwei"><div class="feld"><label for="gr">Gruppe</label><input type="text" id="gr" value="${esc(Z.blatt.gruppe)}"></div><div class="feld"><label for="da">Datum</label><input type="text" id="da" value="${esc(Z.blatt.datum)}"></div></div>
+    $("#v-blatt").innerHTML = `<div class="karte"><h2>Aufgabenblatt zur Exkursion</h2><p class="klein">Erst ansehen und entscheiden, dann selbst schätzen, dann mit der Vorhersage vergleichen. Alles bleibt auf diesem Gerät.</p><div class="zwei"><div class="feld"><label for="gr">Gruppe</label><input type="text" id="gr" value="${esc(Z.blatt.gruppe)}"></div><div class="feld"><label for="da">Datum</label><input type="text" id="da" value="${esc(Z.blatt.datum)}"></div></div>
       ${chips("halt", "Wo sind Sie?", HALTE.map((x, i) => [i, x[0]]), Z.halt)}${chips("ab", `Im Mittelpunkt: ${h[1]}`, [["A", h[3]], ["B", h[4]]], Z.ab)}<p class="hinweis">${h[2]}</p></div>
       <div class="raster zweis"><div class="raster"><div class="karte"><h3>1. Ansehen</h3>${F("lage", "Lage und Boden")}${F("bohr", "Bohrtiefe, Steine")}<div class="zwei">${F("art", "Baumart", { opt: ARTEN })}${F("alter", "Alter in Jahren", { zahl: 1 })}</div>${F("misch", "Weitere Baumarten, Unterstand")}</div>
       <div class="karte"><h3>2. Messen</h3><div class="zwei">${F("hoehe", "Oberhöhe in m", { zahl: 1 })}${F("bhd", "BHD in cm", { zahl: 1 })}</div><p class="klein grau">BHD als Mittel aus fünf guten Bäumen.</p>${F("schaft", "Astfreier Schaft in m", { zahl: 1 })}<p id="hdw" aria-live="polite"></p></div>
